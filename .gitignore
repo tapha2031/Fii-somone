@@ -157,3 +157,11 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 node_modules/
 node_modules/
+cat << 'EOF' >> .gitignore
+
+node_modules/
+.env
+backend/.env
+frontend/.env
+.DS_Store
+dist/
