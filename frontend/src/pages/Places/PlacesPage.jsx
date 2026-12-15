@@ -1,86 +1,48 @@
 import { useEffect, useState } from "react";
-import { getAllPlaces } from "../../services/placeService";
+import { getAllPlaces } from "../../services/placeService.js";
 import PlaceCard from "../../components/PlaceCard";
 import "./PlacesPage.css";
 
+function extractPlacesArray(payload) {
+  if (Array.isArray(payload)) return payload;
+  if (Array.isArray(payload?.places)) return payload.places;
+  if (Array.isArray(payload?.data)) return payload.data;
+  return [];
+}
+
 function PlacesPage() {
   const [places, setPlaces] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     getAllPlaces()
       .then((response) => {
-        setPlaces(response.data);
+        setPlaces(extractPlacesArray(response?.data));
       })
       .catch((error) => {
         console.error("Error fetching places:", error);
+        setPlaces([]);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   }, []);
 
+  const safePlaces = Array.isArray(places) ? places : [];
+
   return (
     <main className="places-page">
-
-      {/* Hero */}
-      <section className="places-hero">
-
-        <p className="section-eyebrow">
-          Explorer Somone
-        </p>
-
-        <h1>
-          Des lieux qui racontent Somone.
-        </h1>
-
-        <p>
-          Entre lagune, océan et nature, découvrez les endroits
-          qui donnent son identité à Somone.
-        </p>
-
-      </section>
-
-
-
-      {/* Places */}
-      <section className="places-content">
-
-        <div className="places-header">
-
-          <h2>
-            Tous les lieux
-          </h2>
-
-          <p>
-            Explorez les expériences naturelles et culturelles de Somone.
-          </p>
-
+      {loading ? (
+        <p>Loading places...</p>
+      ) : safePlaces.length === 0 ? (
+        <p>No places found.</p>
+      ) : (
+        <div className="places-grid">
+          {safePlaces.map((place) => (
+            <PlaceCard key={place.id} place={place} />
+          ))}
         </div>
-
-
-        {places.length === 0 ? (
-
-          <p>
-            Aucun lieu trouvé.
-          </p>
-
-        ) : (
-
-          <div className="places-grid">
-
-            {places.map((place) => (
-
-              <PlaceCard
-                key={place.id}
-                place={place}
-              />
-
-            ))}
-
-          </div>
-
-        )}
-
-      </section>
-
-
+      )}
     </main>
   );
 }

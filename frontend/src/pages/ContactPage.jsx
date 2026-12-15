@@ -1,69 +1,77 @@
 import { useEffect, useState } from "react";
-import { getAllPlaces } from "../services/placeService";
-import PlacePhoneCard from "../components/PlacePhoneCard";
+import { getAllPlaces } from "../../services/placeService.js";
 import "./ContactPage.css";
+
+function extractPlacesArray(payload) {
+  if (Array.isArray(payload)) return payload;
+  if (Array.isArray(payload?.places)) return payload.places;
+  if (Array.isArray(payload?.data)) return payload.data;
+  return [];
+}
 
 function ContactPage() {
   const [places, setPlaces] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     getAllPlaces()
       .then((response) => {
-        setPlaces(response.data);
+        setPlaces(extractPlacesArray(response?.data));
       })
       .catch((error) => {
-        console.error("Error fetching place contacts:", error);
+        console.error("Error fetching places for contact directory:", error);
+        setPlaces([]);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   }, []);
 
-  const filteredPlaces = places.filter((place) => {
-    const searchText = searchTerm.toLowerCase();
+  const safePlaces = Array.isArray(places) ? places : [];
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const filteredPlaces = safePlaces.filter((place) => {
+    if (!normalizedQuery) return true;
+    const name = String(place?.name ?? "").toLowerCase();
+    const category = String(place?.category ?? "").toLowerCase();
+    const phone = String(place?.phone ?? "").toLowerCase();
+    const location = String(place?.location ?? "").toLowerCase();
 
     return (
-      place.name?.toLowerCase().includes(searchText) ||
-      place.category?.toLowerCase().includes(searchText) ||
-      place.phone?.toLowerCase().includes(searchText)
+      name.includes(normalizedQuery) ||
+      category.includes(normalizedQuery) ||
+      phone.includes(normalizedQuery) ||
+      location.includes(normalizedQuery)
     );
   });
 
   return (
     <main className="contact-page">
-      <section className="contact-hero">
-        <p className="contact-eyebrow">Contact</p>
+      <input
+        type="text"
+        className="contact-search-input"
+        placeholder="Rechercher un lieu, une catégorie ou un téléphone..."
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+      />
 
-        <h1>Plan your visit to Somone.</h1>
-
-        <p>
-          Find useful contact numbers for places, activities, and local
-          experiences around Somone.
-        </p>
-      </section>
-
-      <section className="phone-list-section">
-        <div className="phone-list-header">
-          <p className="contact-eyebrow">Place contacts</p>
-          <h2>Useful numbers.</h2>
+      {loading ? (
+        <p>Loading contacts...</p>
+      ) : filteredPlaces.length === 0 ? (
+        <p>No matching places found.</p>
+      ) : (
+        <div className="contact-list">
+          {filteredPlaces.map((place) => (
+            <div className="contact-card" key={place.id}>
+              <h3>{place.name}</h3>
+              {place.category && <p>{place.category}</p>}
+              {place.location && <p>{place.location}</p>}
+              {place.phone && <p>{place.phone}</p>}
+            </div>
+          ))}
         </div>
-
-        <input
-          type="text"
-          className="contact-search-input"
-          placeholder="Search by place, category, or phone number..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-
-        {filteredPlaces.length === 0 ? (
-          <p className="contact-empty">No matching place found.</p>
-        ) : (
-          <div className="phone-list">
-            {filteredPlaces.map((place) => (
-              <PlacePhoneCard key={place.id} place={place} />
-            ))}
-          </div>
-        )}
-      </section>
+      )}
     </main>
   );
 }
