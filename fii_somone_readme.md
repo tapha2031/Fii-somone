@@ -6,8 +6,8 @@
 
 ## Live Deployment
 
-- **Frontend (Web App):** `<your-vercel-or-netlify-url>`
-- **Backend (REST API):** `<your-render-or-railway-url>`
+- **Frontend (Web App):** `<fii-somone-jet.vercel.app>`
+- **Backend (REST API):** `<https://fii-somone.onrender.com>`
 
 ---
 
