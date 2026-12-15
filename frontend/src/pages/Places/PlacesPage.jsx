@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getAllPlaces } from "../services/placeService.js";
+import { getAllPlaces } from "../../services/placeService.js";
 import PlaceCard from "../../components/PlaceCard";
 import "./PlacesPage.css";
 
