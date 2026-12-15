@@ -6,7 +6,7 @@ import {
   createPlace,
   updatePlace,
   deletePlace,
-} from "../../services/placeService";
+} from "../services/placeService";
 
 import PlaceCard from "../../components/PlaceCard";
 import PlaceForm from "../../components/PlaceForm";
