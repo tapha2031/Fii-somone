@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getAllPlaces } from "../../services/placeService.js";
+import { getAllPlaces } from "../services/placeService.js";
 import "./ContactPage.css";
 
 function extractPlacesArray(payload) {
