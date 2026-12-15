@@ -1,0 +1,52 @@
+.places-page {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+
+/* HERO */
+
+.places-hero {
+  padding: 160px 48px 100px;
+  max-width: 1000px;
+}
+
+
+.places-hero h1 {
+  font-size: clamp(48px, 7vw, 100px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+
+.places-hero p {
+  max-width: 600px;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+
+/* CONTENT */
+
+.places-content {
+  padding: 60px 48px 140px;
+}
+
+
+.places-header {
+  margin-bottom: 70px;
+}
+
+
+.places-header h2 {
+  font-size: 48px;
+}
+
+
+/* GRID */
+
+.places-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}

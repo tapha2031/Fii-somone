@@ -1,0 +1,55 @@
+.place-phone-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.phone-card-category {
+  margin: 0 0 8px;
+  color: var(--color-primary);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.place-phone-card h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--color-text);
+}
+
+.phone-card-number {
+  color: var(--color-text);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  font-weight: 300;
+  white-space: nowrap;
+}
+
+.phone-card-number:hover {
+  color: var(--color-cta);
+}
+
+.phone-card-empty {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 300;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .place-phone-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
