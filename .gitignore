@@ -165,3 +165,8 @@ backend/.env
 frontend/.env
 .DS_Store
 dist/
+
+node_modules/
+**/node_modules/
+.env
+**/.env
